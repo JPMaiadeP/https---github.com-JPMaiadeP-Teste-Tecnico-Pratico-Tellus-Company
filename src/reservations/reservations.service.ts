@@ -36,11 +36,9 @@ export class ReservationsService {
     }
 
     // REGRA 2: Verifica se o funcionário já tem uma reserva ativa
-    const activeReservation = await this.reservationsRepository.findOne({
-      where: {
-        funcionario: { id: funcionarioId },
-        data_termino: IsNull(),
-      }
+    const activeReservation = await this.reservationsRepository.findOneBy({
+      funcionario: { id: funcionarioId },
+      data_termino: IsNull(),
     });
     if (activeReservation) {
       throw new ConflictException('Este funcionário já possui uma reserva ativa.');
